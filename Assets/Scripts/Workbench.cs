@@ -108,7 +108,7 @@ public class Workbench : NetworkBehaviour
     {
         for (var i = 0; i < outlines.Length; i++)
         {
-            var material = blockForOutline != null ? blockForOutline[i].Material : hiddenOutlineMaterial;
+            var material = blockForOutline != null ? blockForOutline[i].Preview.Material : hiddenOutlineMaterial;
             foreach (var edge in outlines[i].GetComponentsInChildren<Renderer>())
             {
                 edge.sharedMaterial = material;

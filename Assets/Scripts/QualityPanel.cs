@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
@@ -7,7 +9,7 @@ using UnityEngine;
 public class QualityPanel : MonoBehaviour
 {
     const float Width = 290f;
-    static readonly string[] QualityNames = System.Enum.GetNames(typeof(NetworkQuality));
+    static readonly string[] QualityNames = Enum.GetNames(typeof(NetworkQuality));
 
     NetworkConditions conditions;
     GrabLog log;
@@ -26,7 +28,7 @@ public class QualityPanel : MonoBehaviour
             return;
         }
 
-        GUILayout.BeginArea(new Rect(Screen.width - Width - 10, 10, Width, 110), GUI.skin.box);
+        GUILayout.BeginArea(new Rect(Screen.width - Width - 10, 10, Width, 160), GUI.skin.box);
         GUILayout.Label("Network quality");
 
         if (network.IsServer)
@@ -35,20 +37,20 @@ public class QualityPanel : MonoBehaviour
         }
         else
         {
-            DrawMeasurements(network.LocalClient.PlayerObject.GetComponent<PingMeter>());
+            var player = network.LocalClient.PlayerObject;
+            DrawTechnicianPanel(player.GetComponent<PingMeter>(), player.GetComponent<Grabber>());
         }
 
         GUILayout.EndArea();
     }
 
-    void DrawMeasurements(PingMeter ping)
+    void DrawTechnicianPanel(PingMeter ping, Grabber grabber)
     {
         GUILayout.Label(ping.HasResult ? $"Round trip to server: {ping.RoundTripMs:F0} ms" : "Round trip to server: measuring...");
 
-        var delays = log.CurrentDelays;
-        GUILayout.Label(delays.Count > 0
-            ? $"Grab delay: {delays[^1]:F0} ms (average {delays.Average():F0} ms, {delays.Count} grabs)"
-            : "Grab delay: no grabs yet");
+        var grabs = log.GetCurrent(grabber.InstantFeedback).Where(grab => grab.Granted).ToList();
+        GUILayout.Label("Block reacts: " + Describe(grabs, grab => grab.VisibleMs));
+        GUILayout.Label("Server confirms: " + Describe(grabs, grab => grab.ConfirmedMs));
 
         var selected = GUILayout.Toolbar((int)conditions.Current, QualityNames);
         if (selected != (int)conditions.Current)
@@ -56,5 +58,14 @@ public class QualityPanel : MonoBehaviour
             conditions.Set((NetworkQuality)selected);
             ping.Restart();
         }
+
+        grabber.InstantFeedback = GUILayout.Toggle(grabber.InstantFeedback, " Instant feedback");
+    }
+
+    static string Describe(List<GrabResult> grabs, Func<GrabResult, double> delay)
+    {
+        return grabs.Count > 0
+            ? $"{delay(grabs[^1]):F0} ms (average {grabs.Average(delay):F0}, {grabs.Count} grabs)"
+            : "no grabs yet";
     }
 }

@@ -7,7 +7,7 @@ using UnityEngine;
 /// Players ask to grab and drop it. Only the server decides, so two players
 /// clicking at the same moment can never both get it.
 /// </summary>
-[RequireComponent(typeof(BoxCollider), typeof(NetworkTransform))]
+[RequireComponent(typeof(BoxCollider), typeof(NetworkTransform), typeof(BlockPreview))]
 public class GrabbableBlock : NetworkBehaviour
 {
     const ulong NoHolder = ulong.MaxValue;
@@ -31,12 +31,13 @@ public class GrabbableBlock : NetworkBehaviour
     public ulong HolderId => holderId.Value;
     public bool IsHeld => holderId.Value != NoHolder;
     public bool IsPlaced => isPlaced.Value;
-    public Material Material => GetComponent<Renderer>().sharedMaterial;
+    public BlockPreview Preview { get; private set; }
 
     void Awake()
     {
         box = GetComponent<BoxCollider>();
         networkTransform = GetComponent<NetworkTransform>();
+        Preview = GetComponent<BlockPreview>();
         startPosition = transform.position;
     }
 
@@ -130,7 +131,7 @@ public class GrabbableBlock : NetworkBehaviour
         var player = NetworkManager.LocalClient.PlayerObject;
         if (player != null)
         {
-            player.GetComponent<Grabber>().OnGrabResult(this, granted);
+            player.GetComponent<Grabber>().OnGrabResult(granted);
         }
     }
 
