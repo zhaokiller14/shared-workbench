@@ -366,6 +366,8 @@ GameObject:
   - component: {fileID: 1000550613051038369}
   - component: {fileID: 6771267807412357060}
   - component: {fileID: 9157076994012337739}
+  - component: {fileID: 59504497942424399}
+  - component: {fileID: 6506967528458202379}
   m_Layer: 2
   m_Name: Player
   m_TagString: Untagged
@@ -525,3 +527,31 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   head: {fileID: 3377320840441717278}
   expertCanGrab: 0
+--- !u!114 &59504497942424399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9053366480853938610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e9e9314027cc0e4db4a5670028cf050, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MarkerPointer
+  ShowTopMostFoldoutHeaderGroup: 1
+  head: {fileID: 3377320840441717278}
+  markerPrefab: {fileID: 4590386758767104428, guid: e471133233ea4584f9a03dd13b9e1e20, type: 3}
+--- !u!114 &6506967528458202379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9053366480853938610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84da1568291fbfe48b3cdfd6b1f64e1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PingMeter
+  ShowTopMostFoldoutHeaderGroup: 1
