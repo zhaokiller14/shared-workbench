@@ -365,7 +365,8 @@ GameObject:
   - component: {fileID: 3078547710207963306}
   - component: {fileID: 1000550613051038369}
   - component: {fileID: 6771267807412357060}
-  m_Layer: 0
+  - component: {fileID: 9157076994012337739}
+  m_Layer: 2
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -509,3 +510,18 @@ MonoBehaviour:
   technicianMaterial: {fileID: 2100000, guid: cefd0677001f25448bc3fe6c9b3a8cc0, type: 2}
   moveSpeed: 2.5
   mouseSensitivity: 0.1
+--- !u!114 &9157076994012337739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9053366480853938610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7d9a314a6d1eb74ca9bce2343556d0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Grabber
+  ShowTopMostFoldoutHeaderGroup: 1
+  head: {fileID: 3377320840441717278}
+  expertCanGrab: 0

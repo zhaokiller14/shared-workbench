@@ -34,6 +34,9 @@ public class PlayerController : NetworkBehaviour
     /// <summary>The host is the Expert. Everyone who joins is a Technician.</summary>
     public bool IsExpert => IsOwnedByServer;
 
+    /// <summary>True while this window has focus and the mouse controls the player, not the buttons.</summary>
+    public static bool HasControl => Application.isFocused && Cursor.lockState == CursorLockMode.Locked;
+
     void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -87,6 +90,9 @@ public class PlayerController : NetworkBehaviour
             return;
         }
 
+        // Switch these off first, so the scene never has two cameras or listeners active.
+        playerCamera.enabled = false;
+        audioListener.enabled = false;
         SetCursorLocked(false);
         if (sceneCamera != null)
         {
@@ -114,7 +120,7 @@ public class PlayerController : NetworkBehaviour
         }
 
         // With the cursor free, the player is using the on-screen buttons.
-        if (Cursor.lockState == CursorLockMode.Locked)
+        if (HasControl)
         {
             Look(mouse.delta.ReadValue());
             Move(keyboard);
