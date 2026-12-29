@@ -1,3 +1,4 @@
+using System;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -12,6 +13,9 @@ public class Grabber : NetworkBehaviour
     public const float Reach = 2.5f;
     const float HoldDistance = 1.1f;
 
+    /// <summary>Raised when a block reaches the hand, with the milliseconds since the click.</summary>
+    public static event Action<Grabber, double> BlockInHand;
+
     [SerializeField] Transform head;
 
     [Tooltip("Off in the real task. Turn on to test both roles grabbing the same block.")]
@@ -21,6 +25,7 @@ public class Grabber : NetworkBehaviour
     GrabbableBlock held;
     bool isWaitingForServer;
     bool isInHand;
+    double clickTime;
 
     /// <summary>The server checks this on its own copy of the player.</summary>
     public bool CanGrab => !player.IsExpert || expertCanGrab;
@@ -85,6 +90,7 @@ public class Grabber : NetworkBehaviour
         {
             held.MoveAsNewOwner(position, rotation);
             isInHand = true;
+            BlockInHand?.Invoke(this, (Time.realtimeSinceStartupAsDouble - clickTime) * 1000.0);
         }
     }
 
@@ -95,6 +101,7 @@ public class Grabber : NetworkBehaviour
             return;
         }
 
+        clickTime = Time.realtimeSinceStartupAsDouble;
         isWaitingForServer = true;
         block.RequestGrabRpc();
     }

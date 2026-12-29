@@ -123,7 +123,8 @@ public class Workbench : NetworkBehaviour
             return;
         }
 
-        GUILayout.BeginArea(new Rect(Screen.width / 2f - 130, 10, 260, 90), GUI.skin.box);
+        // Below the connection buttons, so nothing overlaps in a narrow window.
+        GUILayout.BeginArea(new Rect(10, 130, 230, 60), GUI.skin.box);
         GUILayout.Label(IsComplete ? "All blocks placed. Well done!" : $"Blocks placed: {PlacedCount} / {blocks.Length}");
 
         if (IsServer && GUILayout.Button("New round"))
