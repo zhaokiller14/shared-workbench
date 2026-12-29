@@ -58,8 +58,19 @@ public class Grabber : NetworkBehaviour
     {
         // The server's answer and the change of owner are separate messages,
         // so on a bad network the answer can arrive first. Only the owner may move the block.
-        if (held == null || !held.IsOwner)
+        if (held == null)
         {
+            return;
+        }
+
+        if (!held.IsOwner)
+        {
+            // We had it and lost it, for example because the Expert started a new round.
+            if (isInHand)
+            {
+                held = null;
+            }
+
             return;
         }
 
