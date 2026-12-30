@@ -2,7 +2,10 @@
 
 A small two-player remote assistance demo in Unity. An **Expert** guides a **Technician** through a task, and the demo measures how grabbing an object feels as the network gets worse.
 
-<!-- VIDEO: on GitHub, replace this line by dragging demo-readme.mp4 here. -->
+
+
+https://github.com/user-attachments/assets/4e47cda7-d2ee-4fa4-a880-4a1d984b2f93
+
 
 The video shows one grab on each setting. With the bad network and instant feedback off, the block took 718 ms to react, which is slower than the average below. With instant feedback on, it took 2 ms.
 
