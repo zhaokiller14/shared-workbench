@@ -27,6 +27,9 @@ public class NetworkConditions : MonoBehaviour
         NetworkSimulatorPreset.Create("Bad", packetDelayMs: 150, packetJitterMs: 40, packetLossPercent: 5)
     };
 
+    /// <summary>False in a release build, where Unity leaves the simulator out and Set changes nothing.</summary>
+    public static bool IsAvailable => Debug.isDebugBuild;
+
     NetworkSimulator simulator;
 
     public NetworkQuality Current { get; private set; } = NetworkQuality.Good;

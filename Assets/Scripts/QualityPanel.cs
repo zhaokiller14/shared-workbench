@@ -8,7 +8,7 @@ using UnityEngine;
 [RequireComponent(typeof(NetworkConditions), typeof(GrabLog))]
 public class QualityPanel : MonoBehaviour
 {
-    const float Width = 290f;
+    const float Width = 330f;
     static readonly string[] QualityNames = Enum.GetNames(typeof(NetworkQuality));
 
     NetworkConditions conditions;
@@ -52,14 +52,24 @@ public class QualityPanel : MonoBehaviour
         GUILayout.Label("Block reacts: " + Describe(grabs, grab => grab.VisibleMs));
         GUILayout.Label("Server confirms: " + Describe(grabs, grab => grab.ConfirmedMs));
 
+        DrawConditionButtons(ping);
+        grabber.InstantFeedback = GUILayout.Toggle(grabber.InstantFeedback, " Instant feedback");
+    }
+
+    void DrawConditionButtons(PingMeter ping)
+    {
+        if (!NetworkConditions.IsAvailable)
+        {
+            GUILayout.Label("No network simulation: needs a Development Build");
+            return;
+        }
+
         var selected = GUILayout.Toolbar((int)conditions.Current, QualityNames);
         if (selected != (int)conditions.Current)
         {
             conditions.Set((NetworkQuality)selected);
             ping.Restart();
         }
-
-        grabber.InstantFeedback = GUILayout.Toggle(grabber.InstantFeedback, " Instant feedback");
     }
 
     static string Describe(List<GrabResult> grabs, Func<GrabResult, double> delay)
